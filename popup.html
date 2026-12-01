@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sales Navigator Profile Image Zoom</title>
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+        font: 13px system-ui, sans-serif;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      input[type="range"] {
+        flex: 1;
+        min-width: 0;
+      }
+      input[type="number"] {
+        width: 60px;
+      }
+      button {
+        margin-top: 12px;
+      }
+      hr {
+        margin: 14px 0;
+        border: 0;
+        border-top: 1px solid #d0d7de;
+      }
+      .field {
+        margin-top: 12px;
+      }
+      .field label {
+        margin-bottom: 4px;
+      }
+      select,
+      input[type="password"],
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+      }
+      #customModel {
+        margin-top: 6px;
+      }
+      .hint {
+        margin: 4px 0 0;
+        color: #57606a;
+        font-size: 11px;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        resize: vertical;
+      }
+      #compareOutput p {
+        margin: 8px 0 0;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      #compareOutput p.error {
+        color: #cf222e;
+      }
+      table {
+        width: 100%;
+        margin-top: 10px;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th,
+      td {
+        padding: 4px 6px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid #d0d7de;
+      }
+      td small {
+        display: block;
+        color: #57606a;
+        font-size: 11px;
+      }
+      tr.differs td {
+        background: #fff8c5;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <label for="number">Profile image size (px)</label>
+    <div class="row">
+      <input id="range" type="range" min="32" max="400" step="1">
+      <input id="number" type="number" min="32" max="400" step="1">
+    </div>
+    <button id="reset" type="button">Reset to 128</button>
+
+    <hr>
+
+    <label for="provider">Name origin source</label>
+    <select id="provider">
+      <option value="namsor">Namsor</option>
+      <option value="claude">Claude (Anthropic API key)</option>
+    </select>
+
+    <div class="field">
+      <label for="namsorKey">Namsor API key</label>
+      <input id="namsorKey" type="password" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div id="claudeSettings">
+      <div class="field">
+        <label for="apiKey">Anthropic API key</label>
+        <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+        <p class="hint">Keys are stored only in this browser profile.</p>
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+          <option value="claude-opus-5-5">Claude Opus 5.5</option>
+          <option value="claude-fable-5-2">Claude Fable 5.2</option>
+          <option value="custom">Custom model ID…</option>
+        </select>
+        <input id="customModel" type="text" placeholder="model ID" spellcheck="false" hidden>
+      </div>
+      <div class="field">
+        <label for="effort">Effort</label>
+        <select id="effort">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="xhigh">Extra high</option>
+          <option value="max">Max</option>
+        </select>
+      </div>
+    </div>
+
+    <hr>
+
+    <label for="compareNames">Compare Namsor vs Claude</label>
+    <textarea id="compareNames" rows="3" spellcheck="false">Giulia Rossi
+Kenji Tanaka
+Ngozi Okafor</textarea>
+    <p class="hint">One full name per line, up to 10. Each run is billed by both services.</p>
+    <button id="compare" type="button">Compare</button>
+    <div id="compareOutput" role="status"></div>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

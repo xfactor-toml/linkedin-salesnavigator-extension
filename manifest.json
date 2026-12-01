@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Sales Navigator Profile Image Zoom",
+  "version": "1.5",
+  "description": "Enlarges profile images on LinkedIn Sales Navigator and shows a name-origin badge next to each name.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://v2.namsor.com/*", "https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Image size and name origin settings",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/sales/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
